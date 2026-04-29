@@ -1,0 +1,14 @@
+import pickle
+
+# Load existing or create new
+try:
+    with open("student_classes.pkl", "rb") as f:
+        student_classes = pickle.load(f)
+except:
+    student_classes = {}
+
+# Save mapping
+student_classes[full_name] = class_name
+
+with open("student_classes.pkl", "wb") as f:
+    pickle.dump(student_classes, f)
